@@ -1,0 +1,31 @@
+{
+  "objectId": "example-shop-01",
+  "city": "上海",
+  "role": "店铺经营",
+  "roleBasis": "制作清单指定一栋沿街书店，以营业入口为主。",
+  "buildings": 1,
+  "structures": 0,
+  "largeFootprint": true,
+  "spaceBasis": "规划平面仅一栋主体，占据地块主要可建面。",
+  "placeUse": "建筑用地",
+  "orientation": "折衷／改造建筑",
+  "orientationBasis": "设计委托要求保留既有街屋尺度，并插入现代轻钢与玻璃。",
+  "localLineage": "任务说明中的既有上海街屋",
+  "modernIntervention": "保留原主体，沿街开间内增设可拆卸轻钢玻璃门厅。",
+  "entities": [
+    {
+      "id": "house",
+      "name": "临街书店主楼",
+      "kind": "建筑主体",
+      "role": "主体"
+    },
+    {
+      "id": "west",
+      "name": "书店西侧橱窗外的遮阳构件",
+      "kind": "建筑立面",
+      "role": "次要"
+    }
+  ],
+  "prototypes": [],
+  "methods": []
+}

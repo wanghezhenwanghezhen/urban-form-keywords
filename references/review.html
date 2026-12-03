@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>城市词包审核</title>
+<style>
+:root{color-scheme:light;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#19334a;background:#f3f6f8}*{box-sizing:border-box}body{margin:0}header{background:#14374f;color:#fff}.bar,main{max-width:1200px;margin:auto;padding:20px 28px}.bar,.row,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}.bar h1{font-size:27px;margin:0}.bar p{margin:2px 0;color:#cbdce8}main{padding-bottom:60px}input,select,button{color:inherit;background:#fff;border:1px solid #bacbd8;border-radius:6px;padding:7px 10px;font:inherit;max-width:100%}button,summary{cursor:pointer}button:hover,select:hover{border-color:#447ca1}:focus-visible{outline:3px solid #1681be;outline-offset:2px}header button{color:#123b59}.toolbar,.sheet,aside{padding:16px 20px;margin:0 0 14px;border:1px solid #d5e0e8;border-radius:10px;background:#fff}.toolbar{align-items:flex-end;gap:12px 18px}.toolbar label,.controls label{display:grid;gap:3px;color:#4d6579;font-size:13px}.toolbar select,.toolbar input,.controls select,.controls input{font-size:15px}.toolbar label:first-child{flex:1;min-width:170px}.toolbar label:first-child input{width:100%}.sheet{padding:0;overflow:hidden}.cityHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #dae4ea;gap:10px}.cityHead h2{margin:0;font-size:23px}.meta,.empty,small{color:#516d80}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.column{min-width:0}.column+.column{border-left:1px solid #d9e2e9}.column h3{margin:0;padding:9px 16px;font-size:15px;background:#edf4f9;color:#244f6e}.term{padding:0 16px;border-top:1px solid #e0e8ed}.term summary{padding:8px 0;overflow-wrap:anywhere}.term summary small{font-size:11px;margin-left:8px}.term[open] summary{font-weight:650;color:#185b86}.controls{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:8px 0 14px}.controls label:last-child{flex:1;min-width:min(120px,100%)}.controls input{width:100%}.cityReview{border-bottom:1px solid #d9e2e9;padding:8px 20px}.cityReview .controls{margin-bottom:5px}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 8px;margin:4px 0 10px;font-size:14px}dt{color:#547085}dd{margin:0;overflow-wrap:anywhere}a{color:#145e92}p.empty{padding:0 16px}#sampleCard,code{white-space:pre-wrap;overflow-wrap:anywhere}aside>summary,aside details>summary{font-weight:600}.lookup{margin:0 0 10px}.muted{font-size:13px;color:#547085}#persist{min-height:1.4em;margin-bottom:0}input[type=file]{display:none}button:disabled{opacity:.45}
+@media(max-width:620px){.bar,main{padding:12px}.toolbar,.cityHead,aside{padding:12px}.toolbar{gap:8px}.toolbar label{max-width:100%}.term{padding:0 8px}.column h3{padding:8px}.term summary small{display:block;margin:0 0 0 14px}.term dl,.controls{display:block}.term dt{margin-top:6px}.controls label{margin-bottom:5px}.bar h1{font-size:22px}.cityReview{padding:8px 12px}}
+.directionGroup{padding:6px 16px;background:#f5f8fb;border-top:1px solid #c9d8e2;font-size:13px;font-weight:650;color:#345673}.referenceShelf{padding:12px 18px;border-top:1px solid #d5e0e8}.referenceShelf li{margin:.6em 0}</style></head><body><header><div class="bar"><div><h1>城市词包审核</h1><p id="headline"></p></div><button id="export">导出审核意见</button></div></header>
+<main><section class="toolbar" aria-label="筛选城市和词条"><label>搜索城市、方向或参考<input id="search" type="search" placeholder="例如 长春、遗址、玻璃幕墙"></label><label>地理区域<select id="region"></select></label><label>城市<select id="city"></select></label><label>城市特色依据<select id="evidence"><option value="">全部</option><option>有城市参考</option><option>尚未核实</option><option>暂无资料</option></select></label><label>词条审核状态<select id="status"><option value="">全部</option><option>待审</option><option>通过</option><option>需修改</option><option>移除</option></select></label></section>
+<div class="lookup muted" id="matches" aria-live="polite"></div><section class="sheet" id="sheet"></section>
+<aside><details><summary>基础分类与制作卡试读</summary><div id="taxonomy"></div><label>示例地块 <select id="sample"></select></label><div id="sampleUi"></div><p id="caseEvidence" class="muted"></p><details><summary>下游完整制作卡</summary><pre id="sampleCard"></pre></details></details></aside>
+<aside><details><summary>覆盖范围、版本与规则指纹</summary><div id="meta"></div></details></aside>
+<aside><div class="row"><label>本版结论 <select id="verdict"><option>待审</option><option>修改后再审</option><option>通过本版</option></select></label><button id="importButton">导入审核意见</button><input id="importFile" type="file" accept=".json"><button id="export2">导出审核意见</button></div><p class="muted" id="persist" role="status">意见保存在当前浏览器，可导出后交回制作会话。</p></aside></main>
+<script type="application/json" id="payload"><!--CATALOG--></script><script>
+'use strict';
+const el=id=>document.getElementById(id), data=JSON.parse(el('payload').textContent);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fields=items=>'<dl>'+items.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+v+'</dd>').join('')+'</dl>';
+const option=s=>'<option>'+esc(s)+'</option>';
+const link=s=>/^https?:\/\//i.test(s.url)?'<a rel="noreferrer" target="_blank" href="'+esc(s.url)+'">'+esc(s.title)+'</a>':esc(s.title);
+const states=['待审','通过','需修改','移除'], verdicts=['待审','修改后再审','通过本版'];
+const methods=new Map(data.methods.map(m=>[m.id,m]));
+const cityId=c=>'city/'+c.city, termId=(c,d,id)=>c.city+'/'+d+'/'+id;
+const ids=new Set(), cities=data.cities.map(c=>{
+ const row={...c,id:cityId(c)};ids.add(row.id);
+ const sources=new Map(c.sources.map(s=>[s.id,s]));
+ const refs=new Map(c.cityReferences.map(ref=>[ref.id,ref]));
+ function reference(ref){return '<b>'+esc(ref.keyword)+'</b> · '+esc(ref.status)+'<br>'+esc(ref.basis)+'<br>'+ref.sourceIds.map(k=>link(sources.get(k))).join(' · ')}
+ row.referenceRows=c.cityReferences.map(ref=>({name:ref.keyword,html:reference(ref)}));
+ row.left=c.terms.map(t=>({id:termId(c,'c',t.id),word:t.keyword,group:t.group,status:t.status,
+     kind:(t.origin==='原文方向'?'':t.origin+' · ')+t.status,
+     refNames:t.referenceIds.map(k=>refs.get(k).keyword),
+     parts:[['适用取向',esc(t.orientations.join('、'))],['拣选内容',esc(t.basis)],...(t.context?[['建造或使用背景',esc(t.context)]]:[]),...(t.style?[['风格与来源地',esc(t.style)]]:[]),
+            ['适用对象',esc(t.applicableEntityKinds.join('、'))],['本城参考',t.referenceIds.map(k=>reference(refs.get(k))).join('<hr>')||'暂无资料']]}));
+ row.right=c.methods.map(p=>{const m=methods.get(p.id),n=m.notes;return {id:termId(c,'m',p.id),word:m.keyword,kind:m.dimension,
+     parts:[['适用规则',esc(p.basis)],['方法含义',esc(m.definition)],['方法出处',n.sources.map(link).join(' · ')||esc(n.origin)],['控制对象',esc(m.applicableEntityKinds.join('、'))],['范围',esc(n.control_scope)],['效果',esc(n.control_effect)],['权重',esc(n.control_weight)]]}});
+ for(const t of [...row.left,...row.right])ids.add(t.id);
+ return row;
+});
+const version=data.taxonomy.version,key='urban-form-audit/'+data.hash+'/'+data.rules;
+let fb={items:{},verdict:'待审'};
+function valid(bundle){return bundle&&verdicts.includes(bundle.verdict)&&bundle.items&&typeof bundle.items==='object'&&!Array.isArray(bundle.items)
+ &&Object.entries(bundle.items).every(([k,v])=>ids.has(k)&&v&&states.includes(v.state)&&typeof v.note==='string')}
+try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved))fb=saved}catch{}
+el('headline').textContent=version+' · '+cities.length+' 座城市 · 五组城市特色 / 全城共用 31 个设计补充';
+el('region').innerHTML='<option value="">全部区域</option>'+Object.keys(data.coverage.regions).map(option).join('');
+el('verdict').value=fb.verdict;
+function persist(){try{localStorage.setItem(key,JSON.stringify(fb));el('persist').textContent='已保存本版审核意见。'}catch{el('persist').textContent='浏览器无法保存，请导出审核意见。'}}
+const opinion=id=>fb.items[id]||{state:'待审',note:''};
+function controls(id,label){const v=opinion(id);return '<div class="controls"><label>审核状态<select aria-label="'+esc(label)+' 审核状态" data-state="'+esc(id)+'">'+states.map(s=>'<option'+(s===v.state?' selected':'')+'>'+s+'</option>').join('')+'</select></label><label>意见<input data-note="'+esc(id)+'" aria-label="'+esc(label)+' 调整意见" value="'+esc(v.note)+'"></label></div>'}
+function term(t){const mark=opinion(t.id).state;return '<details class="term"><summary>'+esc(t.word)+'<small>'+esc(t.kind)+(mark==='待审'?'':' · '+esc(mark))+'</small></summary>'+fields(t.parts)+controls(t.id,t.word)+'</details>'}
+let active='北京', matches=[];
+function matching(){const q=el('search').value.trim().toLowerCase(),region=el('region').value,st=el('status').value;
+ return cities.filter(c=>!region||region===c.group).map(c=>{const cityMatch=[c.city,c.region].some(s=>s.toLowerCase().includes(q));
+ const fits=t=>(cityMatch||t.word.toLowerCase().includes(q)||t.refNames?.some(n=>n.toLowerCase().includes(q)))&&(!st||opinion(t.id).state===st);
+ return {c,refs:c.referenceRows.filter(r=>cityMatch||r.name.toLowerCase().includes(q)),left:c.left.filter(t=>fits(t)&&(!el('evidence').value||t.status===el('evidence').value)),right:c.right.filter(fits)};}).filter(x=>el('evidence').value?x.left.length:x.left.length+x.right.length||(q&&!st&&x.refs.length));}
+function refresh(){matches=matching();if(!matches.some(x=>x.c.city===active))active=matches[0]?.c.city||'';
+ el('city').innerHTML=matches.map(x=>option(x.c.city)).join('');el('city').value=active;el('matches').textContent=matches.length+' / '+cities.length+' 城';
+ const x=matches.find(x=>x.c.city===active);if(!x){el('sheet').innerHTML='<p class="empty">当前条件下没有匹配的城市或词条。</p>';return}
+ const c=x.c;const col=(title,items,grouped=false)=>{
+   let section='';const html=items.map(t=>{let heading='';if(grouped&&section!==t.group){section=t.group;heading='<div class="directionGroup">'+esc(section)+'</div>'}return heading+term(t)}).join('');
+   return '<section class="column"><h3>'+title+' · '+items.length+' 项</h3>'+html+(items.length?'':'<p class="empty">无匹配词</p>')+'</section>';
+ };
+ const refs='<details class="referenceShelf"'+(!x.left.length&&!x.right.length&&x.refs.length?' open':'')+'><summary>本城参考资料 · '+x.refs.length+' 条</summary><ul>'+x.refs.map(r=>'<li>'+r.html+'</li>').join('')+'</ul></details>';
+ el('sheet').innerHTML='<div class="cityHead"><div><h2>'+esc(c.city)+'</h2><span class="meta">'+esc(c.region)+' · '+esc(c.group)+'</span></div><div class="row"><button id="prev" aria-label="上一城">←</button><button id="next" aria-label="下一城">→</button></div></div><details class="cityReview"><summary>整城审核 · '+esc(opinion(c.id).state)+'</summary>'+controls(c.id,c.city)+'</details><div class="cols">'+col('城市特色',x.left,true)+col('设计补充',x.right)+'</div>'+refs;
+ const index=matches.indexOf(x);for(const [id,delta] of [['prev',-1],['next',1]]){el(id).disabled=!matches[index+delta];el(id).onclick=()=>{active=matches[index+delta].c.city;refresh()}}}
+function save(id,prop,value){if(!ids.has(id))return;fb.items[id]={...opinion(id),[prop]:value};persist()}
+el('sheet').onchange=e=>{const id=e.target.dataset.state;if(!id)return;save(id,'state',e.target.value);
+ if(el('status').value){refresh();return}const parent=e.target.closest('details');if(parent.classList.contains('cityReview'))parent.querySelector('summary').textContent='整城审核 · '+e.target.value;else{const item=[...cities.find(c=>c.city===active).left,...cities.find(c=>c.city===active).right].find(i=>i.id===id);parent.querySelector('small').textContent=item.kind+(e.target.value==='待审'?'':' · '+e.target.value)}};
+el('sheet').oninput=e=>{if(e.target.dataset.note)save(e.target.dataset.note,'note',e.target.value)};
+el('search').oninput=refresh;el('region').onchange=refresh;el('status').onchange=refresh;el('evidence').onchange=refresh;el('city').onchange=e=>{active=e.target.value;refresh()};
+el('verdict').onchange=e=>{fb.verdict=e.target.value;persist()};
+function downloadJson(x){const url=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='城市词库审核-'+x.version+'-'+x.catalogSha256.slice(0,12)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function output(){downloadJson({schema:'urban-form-keywords/review/5',version,catalogSha256:data.hash,rulesSha256:data.rules,exportedAt:new Date().toISOString(),...fb})}
+el('export').onclick=output;el('export2').onclick=output;el('importButton').onclick=()=>el('importFile').click();
+el('importFile').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(x.schema!=='urban-form-keywords/review/5'||x.version!==version||x.catalogSha256!==data.hash||x.rulesSha256!==data.rules||!valid(x))throw Error();
+ fb={verdict:x.verdict,items:x.items};el('verdict').value=fb.verdict;persist();refresh()}catch{el('persist').textContent='导入失败，请检查版本、指纹及意见格式。'}e.target.value=''};
+el('taxonomy').innerHTML=fields(['建筑类别','空间构成','设计取向'].map(k=>[k,esc(Object.keys(data.taxonomy[k]).join('、'))]));
+el('sample').innerHTML=data.samples.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('');
+function sample(){const s=data.samples[+el('sample').value];el('sampleUi').innerHTML=fields(Object.entries(s.display).map(([k,v])=>[k,esc(Array.isArray(v)?v.join('、')||'—':v)]));const n=s.card['城市特色'][0]?.notes;
+el('caseEvidence').innerHTML=n?esc([n.value,n.instanceHierarchy.type,n.instanceHierarchy.period,n.instanceEvidence.application].filter(Boolean).join(' · '))+' · '+link({url:n.instanceEvidence.source,title:'查看本例资料'}):'';
+el('sampleCard').textContent=JSON.stringify(s.card,null,2)}
+el('sample').onchange=sample;sample();
+el('meta').innerHTML=fields([['覆盖口径',esc(data.coverage.scope)],['区域数量',esc(Object.entries(data.coverage.regions).map(([k,v])=>k+' '+v).join(' · '))],['国外基准',link({title:data.coverage.sourceTitle,url:data.coverage.sourceUrl})],['规则指纹','<code>'+esc(data.rules)+'</code>'],['词库指纹','<code>'+esc(data.hash)+'</code>'],['历史版本','rc.1 至 rc.3 意见可按原指纹导出。']]);
+for(const earlier of data.history?.versions||[]){try{
+ const old=JSON.parse(localStorage.getItem('urban-form-audit/'+earlier.catalogSha256+'/'+earlier.rulesSha256));
+ if(old?.items&&old?.verdict){const btn=document.createElement('button');btn.textContent='导出本浏览器保存的 '+earlier.version+' 意见';btn.onclick=()=>downloadJson({...earlier,exportedAt:new Date().toISOString(),...old});el('meta').append(btn)}
+}catch{}}
+refresh();
+</script></body></html>

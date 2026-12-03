@@ -1,0 +1,71 @@
+{
+  "schema": "urban-form-keywords/card/3",
+  "version": "1.0.0-rc.3",
+  "catalogSha256": "89a09f3f91c7e2721e667597df1935bb46c5802b132b9548d43a047a00ebd541",
+  "rulesSha256": "78343f3bccf88469cc03f6c28a186ba834912feab5766ff7e286cdfe6930bece",
+  "objectId": "garden-苏州",
+  "city": "苏州",
+  "建筑类别": "公共景观",
+  "空间构成": "公园",
+  "设计取向": "自然景观",
+  "城市特色": [
+    {
+      "id": "dir-garden-type",
+      "keyword": "传统园林类型",
+      "dimension": "城市特色",
+      "notes": {
+        "city_or_region": "苏州",
+        "region": "江苏省（增补地级市）",
+        "objectId": "garden-苏州",
+        "entity": {
+          "id": "garden",
+          "name": "沧浪亭园林整体",
+          "kind": "景观整体",
+          "role": "主体"
+        },
+        "selection_basis": "遗产说明将沧浪亭列入苏州古典山水园林，并指出私家园林以有限宅地摹写自然。",
+        "catalogBasis": "查当地园林类型及其组织方式。",
+        "catalogStatus": "有城市参考",
+        "direction": "传统园林类型",
+        "directionOrigin": "原文方向",
+        "value": "城市私家山水园林",
+        "cityReferences": [],
+        "sources": [],
+        "instanceHierarchy": {
+          "city": "苏州",
+          "orientation": "自然景观",
+          "type": "城市私家山水园林"
+        },
+        "instanceEvidence": {
+          "city": "苏州",
+          "value": "城市私家山水园林",
+          "type": "城市私家山水园林",
+          "source": "https://whc.unesco.org/en/list/813/",
+          "verification": "遗产说明将沧浪亭列入苏州古典山水园林，并指出私家园林以有限宅地摹写自然。",
+          "application": "沧浪亭园林整体",
+          "guidance": "先在宅园范围组织水、石与植被，再确定建筑观景位置。"
+        },
+        "application": "沧浪亭园林整体",
+        "guidance": "先在宅园范围组织水、石与植被，再确定建筑观景位置。"
+      }
+    }
+  ],
+  "设计补充": [],
+  "entities": [
+    {
+      "id": "garden",
+      "name": "沧浪亭园林整体",
+      "kind": "景观整体",
+      "role": "主体"
+    }
+  ],
+  "classificationEvidence": {
+    "role": "公共开放景观",
+    "roleBasis": "示例聚焦园林空间。",
+    "structures": 1,
+    "placeUse": "公园",
+    "spaceBasis": "示例以园中确有构筑物判定公园。数量为建模抽样。",
+    "orientationBasis": "遗产说明将沧浪亭列入苏州古典山水园林，并指出私家园林以有限宅地摹写自然。"
+  },
+  "reviewNotes": []
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "dir-construction",
+    "keyword": "地方营造体系",
+    "group": "历史建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "历史建筑"
+    ],
+    "basis": "辨认地方材料、受力体系与构件连接。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团",
+      "桥梁",
+      "构筑物",
+      "木构架"
+    ]
+  },
+  {
+    "id": "dir-traditional-type",
+    "keyword": "传统建筑类型",
+    "group": "历史建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "历史建筑"
+    ],
+    "basis": "按平面组织、使用和构造辨认实际住宅或公共建筑类型。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "historic-remains",
+    "keyword": "遗址",
+    "group": "历史建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "历史建筑"
+    ],
+    "basis": "按遗存范围、现存与推定部分分别记录。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团",
+      "桥梁",
+      "构筑物",
+      "遗址本体"
+    ]
+  },
+  {
+    "id": "reuse-history",
+    "keyword": "历史建筑改造",
+    "group": "折衷／改造建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "折衷／改造建筑"
+    ],
+    "basis": "确认可保留的历史实物和新增用途。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "eclectic",
+    "keyword": "折衷主义设计",
+    "group": "折衷／改造建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "折衷／改造建筑"
+    ],
+    "basis": "指出取用的不同历史语汇及其组合位置。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团",
+      "建筑立面"
+    ]
+  },
+  {
+    "id": "juxtapose",
+    "keyword": "新旧体量/结构并置",
+    "group": "折衷／改造建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "折衷／改造建筑"
+    ],
+    "basis": "分别标明旧体量、新体量和相接关系。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团",
+      "新旧交接面"
+    ]
+  },
+  {
+    "id": "addition",
+    "keyword": "当代加建",
+    "group": "折衷／改造建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "折衷／改造建筑"
+    ],
+    "basis": "标明既有部分、加建范围及出入口关系。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团",
+      "新旧交接面"
+    ]
+  },
+  {
+    "id": "modernism",
+    "keyword": "现代主义",
+    "group": "现代建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "现代建筑"
+    ],
+    "basis": "核实体量、结构与空间组织体现的设计思想。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "international",
+    "keyword": "国际式",
+    "group": "现代建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "现代建筑"
+    ],
+    "basis": "核实形式谱系、体量与围护特征。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "brutalism",
+    "keyword": "粗野主义",
+    "group": "现代建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "现代建筑"
+    ],
+    "basis": "核实外露结构、材料表达和体量组织。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "postmodernism",
+    "keyword": "后现代主义",
+    "group": "现代建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "现代建筑"
+    ],
+    "basis": "核实历史引用、符号和语境关系。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "high-tech",
+    "keyword": "高技派",
+    "group": "现代建筑",
+    "origin": "共用选项",
+    "orientations": [
+      "现代建筑"
+    ],
+    "basis": "核实外显结构、设备或装配逻辑。",
+    "applicableEntityKinds": [
+      "建筑主体",
+      "建筑组团"
+    ]
+  },
+  {
+    "id": "urban-landscape",
+    "keyword": "城市景观",
+    "group": "景观",
+    "origin": "共用选项",
+    "orientations": [
+      "景观"
+    ],
+    "basis": "说明公共空间及其与城市生活的关系。",
+    "applicableEntityKinds": [
+      "景观整体",
+      "地形",
+      "水体",
+      "绿地",
+      "广场空间",
+      "路径",
+      "铺装",
+      "街网",
+      "景观视轴"
+    ]
+  },
+  {
+    "id": "natural-landscape",
+    "keyword": "自然景观",
+    "group": "景观",
+    "origin": "共用选项",
+    "orientations": [
+      "景观"
+    ],
+    "basis": "按实际地貌、水文或生境绑定范围。",
+    "applicableEntityKinds": [
+      "景观整体",
+      "地形",
+      "水体",
+      "绿地"
+    ]
+  },
+  {
+    "id": "agricultural-landscape",
+    "keyword": "农业景观",
+    "group": "景观",
+    "origin": "共用选项",
+    "orientations": [
+      "景观"
+    ],
+    "basis": "记录种植、灌溉、畜牧等生产组织与季节。",
+    "applicableEntityKinds": [
+      "景观整体",
+      "地形",
+      "水体",
+      "绿地",
+      "种植床",
+      "灌溉设施"
+    ]
+  }
+]

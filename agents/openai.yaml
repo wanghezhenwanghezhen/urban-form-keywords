@@ -1,0 +1,4 @@
+interface:
+  display_name: "城市建筑与景观关键词"
+  short_description: "按地块分类、查城市建筑原型、绑定设计手法并输出完整制作词卡"
+  default_prompt: "使用 $urban-form-keywords 为这份建筑或景观制作清单选词，并输出具体控制部位与来源。"
